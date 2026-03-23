@@ -1,0 +1,13 @@
+services:
+  php:
+    build: .
+    container_name: php-cli
+    working_dir: /app
+    tty: true
+    command: tail -f /dev/null
+    volumes:
+      - ./src:/app/src
+      - ./tests:/app/tests
+      - ./composer.json:/app/composer.json
+      - ./vendor:/app/vendor
+    
